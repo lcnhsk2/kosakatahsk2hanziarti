@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kosakata hsk2 - lcnpalembang-08994477998</title>
+    <style>
+        /* Proteksi Dasar */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: #f0fdf4; /* Hijau pastel ceria */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        #quiz-card {
+            background: #ffffff;
+            border: 8px solid #ff9800; /* Bingkai Oranye SD */
+            border-radius: 40px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 12px 0 #e65100;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1976d2;
+            font-size: 18px;
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 20px;
+            border: 2px dashed #1976d2;
+        }
+
+        #timer-container {
+            width: 100%;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #333;
+            overflow: hidden;
+        }
+
+        #timer-bar {
+            width: 100%;
+            height: 100%;
+            background: #4caf50;
+            transition: width 0.1s linear;
+        }
+
+        /* Hanzi: SimSun, 36px, Blue, Bold */
+        .hanzi-box {
+            font-family: 'SimSun', serif;
+            font-size: 36px;
+            font-weight: bold;
+            color: #0000ff;
+            margin: 25px 0;
+            padding: 20px;
+            background: #fff9c4;
+            border-radius: 15px;
+            border: 3px solid #fbc02d;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .opt-btn {
+            background: white;
+            border: 3px solid #81c784;
+            border-radius: 15px;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: 0.2s;
+            color: #2e7d32;
+        }
+
+        .opt-btn:hover {
+            background: #f1f8e9;
+            transform: scale(1.02);
+        }
+
+        .abc-icon {
+            background: #4caf50;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" onpaste="return false;">
+
+<div id="quiz-card">
+    <h1>kosakata hsk2 - lcnpalembang-08994477998</h1>
+    
+    <div class="stats">
+        <span>Skor: <span id="score">0</span></span>
+        <span>Waktu: <span id="timer-text">10</span>s</span>
+    </div>
+
+    <div id="timer-container">
+        <div id="timer-bar"></div>
+    </div>
+
+    <div class="hanzi-box" id="hanzi-target">---</div>
+
+    <div class="options-grid" id="options-area"></div>
+</div>
+
+<script>
+    // 150 Kosakata Baru Spesifik HSK 2 (Tanpa HSK 1)
+    const hsk2List = [
+        {h:"吧", m:"Partikel saran/pendapat"}, {h:"白", m:"Putih"}, {h:"百", m:"Ratus"}, {h:"帮助", m:"Membantu"}, {h:"报纸", m:"Surat kabar"}, {h:"比", m:"Membandingkan"}, {h:"别", m:"Jangan"}, {h:"长", m:"Panjang"}, {h:"唱歌", m:"Bernyanyi"}, {h:"出", m:"Keluar"}, 
+        {h:"穿", m:"Memakai (baju)"}, {h:"船", m:"Perahu/Kapal"}, {h:"次", m:"Kali (frekuensi)"}, {h:"从", m:"Dari"}, {h:"错", m:"Salah"}, {h:"打篮球", m:"Bermain basket"}, {h:"大家", m:"Kalian semua"}, {h:"到", m:"Sampai/Tiba"}, {h:"得", m:"Partikel penghubung"}, {h:"等", m:"Menunggu"}, 
+        {h:"弟弟", m:"Adik laki-laki"}, {h:"第一", m:"Pertama/Nomor satu"}, {h:"懂", m:"Mengerti"}, {h:"对", m:"Benar/Terhadap"}, {h:"对不起", m:"Minta maaf"}, {h:"房间", m:"Kamar"}, {h:"非常", m:"Sangat"}, {h:"服务员", m:"Pelayan"}, {h:"高", m:"Tinggi"}, {h:"告诉", m:"Memberitahu"}, 
+        {h:"哥哥", m:"Kakak laki-laki"}, {h:"给", m:"Memberi"}, {h:"公共汽车", m:"Bus"}, {h:"公斤", m:"Kilogram"}, {h:"公司", m:"Perusahaan"}, {h:"贵", m:"Mahal"}, {h:"过", m:"Pernah/Melewati"}, {h:"还", m:"Masih"}, {h:"孩子", m:"Anak-anak"}, {h:"好吃", m:"Enak"}, 
+        {h:"黑", m:"Hitam"}, {h:"红", m:"Merah"}, {h:"欢迎", m:"Selamat datang"}, {h:"回答", m:"Menjawab"}, {h:"火车站", m:"Stasiun kereta"}, {h:"机场", m:"Bandara"}, {h:"鸡蛋", m:"Telur"}, {h:"件", m:"Kata bantu baju"}, {h:"教室", m:"Ruang kelas"}, {h:"姐姐", m:"Kakak perempuan"}, 
+        {h:"介绍", m:"Memperkenalkan"}, {h:"进", m:"Masuk"}, {h:"近", m:"Dekat"}, {h:"就", m:"Langsung/Maka"}, {h:"觉得", m:"Merasa/Berpikir"}, {h:"咖啡", m:"Kopi"}, {h:"开始", m:"Mulai"}, {h:"考试", m:"Ujian"}, {h:"可能", m:"Mungkin"}, {h:"可以", m:"Boleh"}, 
+        {h:"快", m:"Cepat"}, {h:"快乐", m:"Bahagia"}, {h:"累", m:"Lelah"}, {h:"离", m:"Berjarak dari"}, {h:"两", m:"Dua (jumlah)"}, {h:"路", m:"Jalan"}, {h:"旅游", m:"Berwisata"}, {h:"卖", m:"Menjual"}, {h:"慢", m:"Lambat"}, {h:"忙", m:"Sibuk"}, 
+        {h:"每", m: "Setiap"}, {h:"妹妹", m:"Adik perempuan"}, {h:"门", m:"Pintu"}, {h:"男", m:"Laki-laki"}, {h:"您", m:"Anda (sopan)"}, {h:"牛奶", m:"Susu sapi"}, {h:"女", m:"Perempuan"}, {h:"旁边", m:"Samping/Sebelah"}, {h:"跑步", m:"Berlari"}, {h:"便宜", m:"Murah"}, 
+        {h:"票", m:"Tiket"}, {h:"妻子", m:"Istri"}, {h:"起床", m:"Bangun tidur"}, {h:"千", m:"Ribu"}, {h:"铅笔", m:"Pensil"}, {h:"晴", m:"Cerah"}, {h:"去年", m:"Tahun lalu"}, {h: "让", m:"Menyuruh/Membiarkan"}, {h: "上班", m:"Bekerja"}, {h: "身体", m:"Tubuh/Sehat"}, 
+        {h:"生病", m:"Sakit"}, {h:"生日", m:"Ulang tahun"}, {h:"时间", m:"Waktu"}, {h:"事情", m:"Hal/Urusan"}, {h:"手表", m:"Jam tangan"}, {h:"手机", m:"Ponsel"}, {h:"送", m:"Mengantar/Memberi"}, {h:"虽然", m:"Walaupun"}, {h:"但是", m:"Tetapi"}, {h:"它", m:"Ia (benda/hewan)"}, 
+        {h:"踢足球", m:"Main bola kaki"}, {h:"题", m:"Soal/Pertanyaan"}, {h:"跳舞", m:"Menari"}, {h:"外", m:"Luar"}, {h:"完", m:"Selesai"}, {h:"玩", m:"Bermain"}, {h:"晚上", m:"Malam"}, {h:"为什么", m:"Mengapa"}, {h:"问", m:"Bertanya"}, {h:"问题", m:"Masalah"}, 
+        {h:"西瓜", m:"Semangka"}, {h:"希望", m:"Berharap"}, {h:"洗", m:"Mencuci"}, {h:"向", m:"Menghadap/Ke"}, {h:"小时", m:"Jam (durasi)"}, {h:"笑", m:"Tertawa"}, {h:"新", m:"Baru"}, {h:"姓", m:"Marga"}, {h:"休息", m:"Istirahat"}, {h:"雪", m:"Salju"}, 
+        {h:"颜色", m:"Warna"}, {h:"眼睛", m:"Mata"}, {h:"羊肉", m:"Daging kambing"}, {h:"药", m:"Obat"}, {h:"要", m:"Ingin/Akan"}, {h:"也", m:"Juga"}, {h:"一下", m:"Sebentar"}, {h:"一起", m:"Bersama-sama"}, {h:"已经", m:"Sudah"}, {h:"意思", m:"Arti/Maksud"}, 
+        {h:"因为", m:"Karena"}, {h:"所以", m:"Maka"}, {h:"阴", m:"Mendung"}, {h:"游泳", m:"Berenang"}, {h:"右边", m:"Sebelah kanan"}, {h:"鱼", m:"Ikan"}, {h:"远", m:"Jauh"}, {h:"运动", m:"Olahraga"}, {h:"再", m:"Lagi"}, {h:"早上", m:"Pagi hari"}, 
+        {h:"丈夫", m:"Suami"}, {h:"找", m:"Mencari"}, {h:"着", m:"Sedang (aspek)"}, {h:"真", m:"Sungguh"}, {h:"正在", m:"Sedang dilakukan"}, {h:"知道", m:"Tahu"}, {h:"准备", m:"Persiapan"}, {h:"自行车", m:"Sepeda"}, {h:"左边", m:"Sebelah kiri"}, {h:"走", m:"Berjalan"}, {h:"最", m:"Paling"}
+    ];
+
+    let currentScore = 0;
+    let timerInterval;
+    let timeLeft = 10;
+    let currentPool = [];
+
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+    function startLevel() {
+        if (currentPool.length === 0) currentPool = shuffle([...hsk2List]);
+        const correct = currentPool.pop();
+        
+        const distractors = shuffle(hsk2List.filter(i => i.h !== correct.h)).slice(0, 4);
+        const choices = shuffle([correct, ...distractors]);
+
+        document.getElementById('hanzi-target').innerText = correct.h;
+        const area = document.getElementById('options-area');
+        area.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        choices.forEach((c, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerHTML = `<span class="abc-icon">${letters[i]}</span> ${c.m}`;
+            btn.onclick = () => check(c.h === correct.h);
+            area.appendChild(btn);
+        });
+
+        resetTimer();
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        timeLeft = 10;
+        updateUI();
+        timerInterval = setInterval(() => {
+            timeLeft -= 0.1;
+            updateUI();
+            if (timeLeft <= 0) {
+                alert("Waktu Habis! Kamu harus mengulang.");
+                resetGame();
+            }
+        }, 100);
+    }
+
+    function updateUI() {
+        document.getElementById('timer-text').innerText = Math.ceil(timeLeft);
+        document.getElementById('timer-bar').style.width = (timeLeft * 10) + "%";
+    }
+
+    function check(isCorrect) {
+        if (isCorrect) {
+            currentScore++;
+            document.getElementById('score').innerText = currentScore;
+            startLevel();
+        } else {
+            alert("Salah! Skor kembali ke 0.");
+            resetGame();
+        }
+    }
+
+    function resetGame() {
+        currentScore = 0;
+        document.getElementById('score').innerText = '0';
+        currentPool = shuffle([...hsk2List]);
+        startLevel();
+    }
+
+    // Blokir F12 dan Ctrl+Shift+I
+    document.onkeydown = (e) => {
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) return false;
+    };
+
+    window.onload = startLevel;
+</script>
+
+</body>
+</html>
